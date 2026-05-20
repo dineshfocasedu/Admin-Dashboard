@@ -22,7 +22,8 @@ const Dashboard = () => {
         phoneOnly: false,
         caLevel: '',
         dateFrom: '',
-        dateTo: ''
+        dateTo: '',
+        attemptGiven: ''  // ← added
     });
 
     const navigate = useNavigate();
@@ -44,7 +45,6 @@ const Dashboard = () => {
         try {
             const token = localStorage.getItem('adminToken');
 
-            // Build query parameters
             const params = new URLSearchParams();
             params.append('page', currentPage);
             params.append('limit', limit);
@@ -54,6 +54,7 @@ const Dashboard = () => {
             if (filters.caLevel) params.append('caLevel', filters.caLevel);
             if (filters.dateFrom) params.append('dateFrom', filters.dateFrom);
             if (filters.dateTo) params.append('dateTo', filters.dateTo);
+            if (filters.attemptGiven) params.append('attemptGiven', filters.attemptGiven); // ← added
 
             const response = await axios.get(`${API_URL}/api/admin/mcq-users?${params.toString()}`, {
                 headers: {
@@ -81,12 +82,12 @@ const Dashboard = () => {
 
     const handleLimitChange = (newLimit) => {
         setLimit(newLimit);
-        setCurrentPage(1); // Reset to first page when changing limit
+        setCurrentPage(1);
     };
 
     const handleFilterChange = (newFilters) => {
         setFilters(newFilters);
-        setCurrentPage(1); // Reset to first page when applying filters
+        setCurrentPage(1);
     };
 
     const handleUserClick = (user) => {
@@ -131,7 +132,7 @@ const Dashboard = () => {
                 <McqStats />
 
                 {/* Filters */}
-                <Filters onFilterChange={handleFilterChange} usersCount={totalUsers}  />
+                <Filters onFilterChange={handleFilterChange} usersCount={totalUsers} />
 
                 {/* User Table */}
                 <UserTable

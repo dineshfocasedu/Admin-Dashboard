@@ -6,8 +6,13 @@ const Filters = ({ onFilterChange, usersCount = 0 }) => {
     const [caLevel, setCaLevel] = useState('');
     const [dateFrom, setDateFrom] = useState('');
     const [dateTo, setDateTo] = useState('');
+    const [attemptGiven, setAttemptGiven] = useState('');  // ← new
 
     const caLevels = ['CA Foundation', 'CA Intermediate', 'CA Final'];
+    const attemptOptions = [                                // ← new
+        'Sep -2026',
+        'Jan -2027',
+    ];
 
     const handleApplyFilters = () => {
         onFilterChange({
@@ -15,7 +20,8 @@ const Filters = ({ onFilterChange, usersCount = 0 }) => {
             phoneOnly,
             caLevel,
             dateFrom,
-            dateTo
+            dateTo,
+            attemptGiven  // ← new
         });
     };
 
@@ -25,12 +31,14 @@ const Filters = ({ onFilterChange, usersCount = 0 }) => {
         setCaLevel('');
         setDateFrom('');
         setDateTo('');
+        setAttemptGiven('');  // ← new
         onFilterChange({
             phone: '',
             phoneOnly: false,
             caLevel: '',
             dateFrom: '',
-            dateTo: ''
+            dateTo: '',
+            attemptGiven: ''  // ← new
         });
     };
 
@@ -74,6 +82,24 @@ const Filters = ({ onFilterChange, usersCount = 0 }) => {
                         <option value="">All Levels</option>
                         {caLevels.map(level => (
                             <option key={level} value={level}>{level}</option>
+                        ))}
+                    </select>
+                </div>
+
+                {/* Attempt Given Filter — new */}
+                <div>
+                    <label htmlFor="attemptGiven" className="block text-sm font-medium text-gray-700 mb-2">
+                        Attempt Given
+                    </label>
+                    <select
+                        id="attemptGiven"
+                        value={attemptGiven}
+                        onChange={(e) => setAttemptGiven(e.target.value)}
+                        className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    >
+                        <option value="">All Attempts</option>
+                        {attemptOptions.map(opt => (
+                            <option key={opt} value={opt}>{opt}</option>
                         ))}
                     </select>
                 </div>
