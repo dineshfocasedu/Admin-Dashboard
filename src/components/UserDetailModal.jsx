@@ -1,4 +1,5 @@
 import { memo } from 'react';
+import { formatDate } from '../utils/date';
 
 const UserDetailModal = ({ user, onClose }) => {
     if (!user) return null;
@@ -29,7 +30,7 @@ const UserDetailModal = ({ user, onClose }) => {
                             <DetailItem label="CA Level" value={user.caLevel} />
                             <DetailItem
                                 label="Registration Date"
-                                value={user.createdAt ? new Date(user.createdAt).toLocaleDateString() : 'N/A'}
+                                value={formatDate(user.createdAt)}
                             />
                             <DetailItem label="User ID" value={user.userId} />
                         </div>

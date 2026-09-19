@@ -1,5 +1,6 @@
 import { memo, useState, useEffect } from 'react';
 import axios from 'axios';
+import { formatDate } from '../utils/date';
 
 const QuestionsModal = ({ user, onClose }) => {
     const [questions, setQuestions] = useState([]);
@@ -285,7 +286,7 @@ const QuestionCard = ({ question, index }) => {
                             <div>
                                 <span className="text-sm font-semibold text-gray-600">Created:</span>
                                 <p className="text-gray-800">
-                                    {new Date(question.createdAt).toLocaleDateString()}
+                                    {formatDate(question.createdAt)}
                                 </p>
                             </div>
                         )}

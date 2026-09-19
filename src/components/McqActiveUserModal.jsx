@@ -1,11 +1,10 @@
 import { memo } from 'react';
+import { formatDateTime } from '../utils/date';
 
 const McqActiveUserModal = ({ user, onClose }) => {
     if (!user) return null;
 
-    const lastGenerated = user.lastGeneratedAt
-        ? new Date(user.lastGeneratedAt).toLocaleString()
-        : 'N/A';
+    const lastGenerated = formatDateTime(user.lastGeneratedAt);
 
     return (
         <div className="fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 z-50">

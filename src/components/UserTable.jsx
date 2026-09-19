@@ -1,4 +1,5 @@
 import { memo } from 'react';
+import { formatDate } from '../utils/date';
 
 const UserTable = ({ users, onUserClick, onViewQuestions, loading }) => {
     if (loading) {
@@ -53,7 +54,7 @@ const UserTable = ({ users, onUserClick, onViewQuestions, loading }) => {
                                 </span>
                             </td>
                             <td className="px-4 py-3 text-sm text-gray-800">
-                                {user.createdAt ? new Date(user.createdAt).toLocaleDateString() : 'N/A'}
+                                {formatDate(user.createdAt)}
                             </td>
                             <td className="px-4 py-3 text-sm">
                                 <div className="flex gap-2">
